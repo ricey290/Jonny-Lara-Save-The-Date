@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="de" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -83,8 +83,27 @@
         <span class="w-9 h-9 rounded-full bg-plum text-white flex items-center justify-center font-script text-xl shadow-sm border border-blush/40 group-hover:bg-oxblood transition-colors" id="waxMonogram">
           J&amp;L
         </span>
-        <span class="font-serif text-sm uppercase tracking-[0.24em] text-oxblood/80 hidden sm:inline">Save The Date</span>
+        <span id="headerTitleText" class="font-serif text-sm uppercase tracking-[0.24em] text-oxblood/80 hidden sm:inline">Save The Date</span>
       </a>
+
+      <!-- Language Switcher Pill (EN | DE) -->
+      <nav id="langSwitcherNav" aria-label="Language switcher" class="inline-flex items-center rounded-full bg-white/95 border border-blush/60 p-1 shadow-2xs">
+        <a
+          id="langDeBtn"
+          href="?lang=de"
+          class="px-3 py-1 rounded-full text-[11px] font-semibold tracking-[0.16em] uppercase transition-all text-oxblood/75 hover:text-oxblood"
+        >
+          DE
+        </a>
+        <a
+          id="langEnBtn"
+          href="?lang=en"
+          aria-current="true"
+          class="px-3 py-1 rounded-full text-[11px] font-semibold tracking-[0.16em] uppercase transition-all bg-plum text-white shadow-2xs"
+        >
+          EN
+        </a>
+      </nav>
     </div>
   </header>
 
@@ -318,12 +337,12 @@
           <div class="border border-olive/45 rounded-xl px-5 py-6 sm:px-9 sm:py-8 text-center flex flex-col items-center relative">
 
             <!-- 1. Arched SVG "SAVE THE DATE" Header -->
-            <svg class="w-52 sm:w-60 h-10 mb-0.5 overflow-visible text-blush" viewBox="0 0 260 48" aria-label="Save The Date">
+            <svg id="archHeaderSvg" class="w-52 sm:w-60 h-10 mb-0.5 overflow-visible text-blush" viewBox="0 0 260 48" aria-label="Save The Date">
               <defs>
                 <path id="archCurve" d="M 24,42 Q 130,8 236,42" fill="transparent" />
               </defs>
               <text fill="currentColor" font-size="11.5" font-weight="600" letter-spacing="4.2">
-                <textPath href="#archCurve" startOffset="50%" text-anchor="middle">
+                <textPath id="archHeaderText" href="#archCurve" startOffset="50%" text-anchor="middle">
                   SAVE THE DATE
                 </textPath>
               </text>
@@ -363,7 +382,7 @@
                     id="heroPortraitImg"
                     src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80"
                     onerror="this.onerror=null;this.src='https://placehold.co/400x500/FAF5F6/5E1B37?text=Jonathan+%26+Lara';"
-                    alt="Couple portrait"
+                    alt="Jonathan and Lara portrait"
                     class="w-full h-full object-cover object-center"
                   />
                 </div>
@@ -390,28 +409,28 @@
               <div class="flex items-center justify-center gap-1.5 my-2 text-olive text-[9px]" aria-hidden="true">
                 <span>•</span><span>•</span><span>•</span><span>•</span><span>•</span>
               </div>
-              <p class="text-[10px] uppercase tracking-[0.26em] text-blush/90">
+              <p id="formalInvitationText" class="text-[10px] uppercase tracking-[0.26em] text-blush/90">
                 Formal Invitation to Follow
               </p>
             </div>
 
             <!-- 6. Compact Live Countdown Timer -->
-            <div aria-label="Countdown to wedding" class="w-full max-w-xs grid grid-cols-4 gap-2 mb-5">
+            <div id="countdownContainer" aria-label="Countdown to wedding" class="w-full max-w-xs grid grid-cols-4 gap-2 mb-5">
               <div class="bg-oxblood/45 border border-blush/25 rounded-xl py-2 px-1 text-center">
                 <span id="cd-days" class="block font-serif text-lg sm:text-xl text-white font-semibold leading-tight">000</span>
-                <span class="text-[8.5px] uppercase tracking-[0.18em] text-blush/85">Days</span>
+                <span id="cd-days-label" class="text-[8.5px] uppercase tracking-[0.18em] text-blush/85">Days</span>
               </div>
               <div class="bg-oxblood/45 border border-blush/25 rounded-xl py-2 px-1 text-center">
                 <span id="cd-hours" class="block font-serif text-lg sm:text-xl text-white font-semibold leading-tight">00</span>
-                <span class="text-[8.5px] uppercase tracking-[0.18em] text-blush/85">Hours</span>
+                <span id="cd-hours-label" class="text-[8.5px] uppercase tracking-[0.18em] text-blush/85">Hours</span>
               </div>
               <div class="bg-oxblood/45 border border-blush/25 rounded-xl py-2 px-1 text-center">
                 <span id="cd-mins" class="block font-serif text-lg sm:text-xl text-white font-semibold leading-tight">00</span>
-                <span class="text-[8.5px] uppercase tracking-[0.18em] text-blush/85">Mins</span>
+                <span id="cd-mins-label" class="text-[8.5px] uppercase tracking-[0.18em] text-blush/85">Mins</span>
               </div>
               <div class="bg-oxblood/45 border border-blush/25 rounded-xl py-2 px-1 text-center">
                 <span id="cd-secs" class="block font-serif text-lg sm:text-xl text-blush font-semibold leading-tight">00</span>
-                <span class="text-[8.5px] uppercase tracking-[0.18em] text-blush/85">Secs</span>
+                <span id="cd-secs-label" class="text-[8.5px] uppercase tracking-[0.18em] text-blush/85">Secs</span>
               </div>
             </div>
 
@@ -425,7 +444,7 @@
                 <svg class="w-4 h-4 text-plum" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
-                <span>Add to Calendar</span>
+                <span id="calendarBtnLabel">Add to Calendar</span>
                 <svg class="w-3.5 h-3.5 text-oxblood/75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
@@ -442,7 +461,7 @@
                   class="w-full px-4 py-2.5 text-sm text-oxblood hover:bg-cream flex items-center gap-3 transition-colors cursor-pointer"
                 >
                   <span class="w-2 h-2 rounded-full bg-plum"></span>
-                  <span>Apple / Outlook (.ics)</span>
+                  <span id="icsOptionLabel">Apple / Outlook (.ics)</span>
                 </button>
                 <a
                   id="googleCalLink"
@@ -452,7 +471,7 @@
                   class="w-full px-4 py-2.5 text-sm text-oxblood hover:bg-cream flex items-center gap-3 transition-colors"
                 >
                   <span class="w-2 h-2 rounded-full bg-olive"></span>
-                  <span>Google Calendar</span>
+                  <span id="googleCalOptionLabel">Google Calendar</span>
                 </a>
               </div>
             </div>
@@ -490,6 +509,177 @@
         location: 'London',
       };
 
+      // Complete English (EN) and German (DE) Translation Dictionary
+      const TRANSLATIONS = {
+        en: {
+          pageTitle: 'Jonathan & Lara — Save The Date',
+          headerTitle: 'Save The Date',
+          langSwitcherLabel: 'Language switcher',
+          archHeader: 'SAVE THE DATE',
+          portraitAlt: 'Jonathan and Lara portrait',
+          polaroidCaption: 'Forever begins',
+          dateDay: '23rd',
+          dateMonth: 'October',
+          dateYear: '2027',
+          location: 'London',
+          formalInvitation: 'Formal Invitation to Follow',
+          countdownAria: 'Countdown to wedding',
+          cdDays: 'Days',
+          cdHours: 'Hours',
+          cdMins: 'Mins',
+          cdSecs: 'Secs',
+          addToCalendar: 'Add to Calendar',
+          icsOption: 'Apple / Outlook (.ics)',
+          googleCalOption: 'Google Calendar',
+          footerText: 'Jonathan & Lara • Formal Invitation to Follow',
+          toastDownloaded: 'Save the Date (.ics) downloaded!',
+          calEventTitle: "Save the Date: Jonathan & Lara's Wedding",
+          calEventDescription: 'We are getting married! Formal invitation to follow.',
+        },
+        de: {
+          pageTitle: 'Jonathan & Lara — Wir heiraten! Bitte vormerken',
+          headerTitle: 'Bitte vormerken',
+          langSwitcherLabel: 'Sprachauswahl',
+          archHeader: 'BITTE VORMERKEN',
+          portraitAlt: 'Porträt von Jonathan und Lara',
+          polaroidCaption: 'Für immer beginnt',
+          dateDay: '23.',
+          dateMonth: 'Oktober',
+          dateYear: '2027',
+          location: 'London',
+          formalInvitation: 'Formelle Einladung folgt',
+          countdownAria: 'Countdown bis zur Hochzeit',
+          cdDays: 'Tage',
+          cdHours: 'Std',
+          cdMins: 'Min',
+          cdSecs: 'Sek',
+          addToCalendar: 'Zum Kalender hinzufügen',
+          icsOption: 'Apple / Outlook (.ics)',
+          googleCalOption: 'Google Kalender',
+          footerText: 'Jonathan & Lara • Formelle Einladung folgt',
+          toastDownloaded: 'Save the Date (.ics) heruntergeladen!',
+          calEventTitle: 'Save the Date: Hochzeit von Jonathan & Lara',
+          calEventDescription: 'Wir heiraten! Formelle Einladung folgt.',
+        },
+      };
+
+      let currentLang = 'en';
+
+      // Resolve initial language from URL (?lang=de|en), then localStorage, defaulting to 'en'
+      function getInitialLanguage() {
+        try {
+          const urlParams = new URLSearchParams(window.location.search);
+          const queryLang = urlParams.get('lang');
+          if (queryLang && TRANSLATIONS[queryLang.toLowerCase()]) {
+            return queryLang.toLowerCase();
+          }
+        } catch (err) {
+          // Ignore URL parsing issues
+        }
+
+        try {
+          const storedLang = window.localStorage.getItem('wedding_lang');
+          if (storedLang && TRANSLATIONS[storedLang]) {
+            return storedLang;
+          }
+        } catch (err) {
+          // Ignore storage restrictions in sandboxed environments
+        }
+
+        return 'en';
+      }
+
+      // Apply selected language across all DOM elements, attributes, pill styles, and calendar links
+      function setLanguage(lang, updateHistory = true) {
+        const normalizedLang = TRANSLATIONS[lang] ? lang : 'en';
+        currentLang = normalizedLang;
+        const t = TRANSLATIONS[normalizedLang];
+
+        // Update document language and page title
+        document.documentElement.lang = normalizedLang;
+        document.title = t.pageTitle;
+
+        // Header & Language Switcher accessibility
+        document.getElementById('headerTitleText').textContent = t.headerTitle;
+        document.getElementById('langSwitcherNav').setAttribute('aria-label', t.langSwitcherLabel);
+
+        // Arched SVG text
+        document.getElementById('archHeaderSvg').setAttribute('aria-label', t.archHeader);
+        document.getElementById('archHeaderText').textContent = t.archHeader;
+
+        // Polaroid image alt & handwritten caption
+        document.getElementById('heroPortraitImg').setAttribute('alt', t.portraitAlt);
+        document.getElementById('polaroidCaption').textContent = t.polaroidCaption;
+
+        // Wedding date components
+        document.getElementById('heroDateDay').textContent = t.dateDay;
+        document.getElementById('heroDateMonth').textContent = t.dateMonth;
+        document.getElementById('heroDateYear').textContent = t.dateYear;
+
+        // Location & formal invitation line
+        document.getElementById('heroLocationText').textContent = t.location;
+        document.getElementById('formalInvitationText').textContent = t.formalInvitation;
+
+        // Countdown labels
+        document.getElementById('countdownContainer').setAttribute('aria-label', t.countdownAria);
+        document.getElementById('cd-days-label').textContent = t.cdDays;
+        document.getElementById('cd-hours-label').textContent = t.cdHours;
+        document.getElementById('cd-mins-label').textContent = t.cdMins;
+        document.getElementById('cd-secs-label').textContent = t.cdSecs;
+
+        // Calendar CTA & Dropdown items
+        document.getElementById('calendarBtnLabel').textContent = t.addToCalendar;
+        document.getElementById('icsOptionLabel').textContent = t.icsOption;
+        document.getElementById('googleCalOptionLabel').textContent = t.googleCalOption;
+
+        // Footer
+        document.getElementById('footerSubtext').textContent = t.footerText;
+
+        // Toggle Active Pill Styles & aria-current
+        const enBtn = document.getElementById('langEnBtn');
+        const deBtn = document.getElementById('langDeBtn');
+        const activeClasses = ['bg-plum', 'text-white', 'shadow-2xs'];
+        const inactiveClasses = ['text-oxblood/75', 'hover:text-oxblood'];
+
+        if (normalizedLang === 'en') {
+          enBtn.classList.add(...activeClasses);
+          enBtn.classList.remove(...inactiveClasses);
+          enBtn.setAttribute('aria-current', 'true');
+
+          deBtn.classList.remove(...activeClasses);
+          deBtn.classList.add(...inactiveClasses);
+          deBtn.removeAttribute('aria-current');
+        } else {
+          deBtn.classList.add(...activeClasses);
+          deBtn.classList.remove(...inactiveClasses);
+          deBtn.setAttribute('aria-current', 'true');
+
+          enBtn.classList.remove(...activeClasses);
+          enBtn.classList.add(...inactiveClasses);
+          enBtn.removeAttribute('aria-current');
+        }
+
+        // Persist preference & update URL query parameter without reloading
+        try {
+          window.localStorage.setItem('wedding_lang', normalizedLang);
+        } catch (err) {
+          // Ignore storage restrictions
+        }
+
+        if (updateHistory) {
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.set('lang', normalizedLang);
+            window.history.replaceState({ lang: normalizedLang }, '', url.toString());
+          } catch (err) {
+            // Ignore history API restrictions in sandboxed iframes
+          }
+        }
+
+        // Refresh localized Google Calendar URL
+        initGoogleCalendarLink();
+      }
+
       // Show non-blocking Toast Message
       let toastTimeout;
       function showToast(msg) {
@@ -525,8 +715,9 @@
 
       // Calendar Integration (.ics file & Google Calendar URL)
       function initGoogleCalendarLink() {
-        const { partner1, partner2, dateISO, venue, location } = EVENT_DETAILS;
-        const fullLocation = `${venue}, ${location}`;
+        const { dateISO, venue } = EVENT_DETAILS;
+        const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+        const fullLocation = `${venue}, ${t.location}`;
         const cleanDate = dateISO.replace(/-/g, '');
         const nextDayParts = dateISO.split('-').map(Number);
         const nextDayObj = new Date(nextDayParts[0], nextDayParts[1] - 1, nextDayParts[2] + 1);
@@ -535,18 +726,17 @@
           String(nextDayObj.getMonth() + 1).padStart(2, '0') +
           String(nextDayObj.getDate()).padStart(2, '0');
 
-        const title = encodeURIComponent(`Save the Date: ${partner1} & ${partner2}'s Wedding`);
-        const details = encodeURIComponent(
-          `We are getting married! Formal invitation to follow. Location: ${fullLocation}`
-        );
+        const title = encodeURIComponent(t.calEventTitle);
+        const details = encodeURIComponent(`${t.calEventDescription} (${fullLocation})`);
         const loc = encodeURIComponent(fullLocation);
         const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${cleanDate}/${nextDayStr}&details=${details}&location=${loc}`;
         document.getElementById('googleCalLink').href = url;
       }
 
       function downloadIcsFile() {
-        const { partner1, partner2, dateISO, venue, location } = EVENT_DETAILS;
-        const fullLocation = `${venue}, ${location}`;
+        const { partner1, partner2, dateISO, venue } = EVENT_DETAILS;
+        const t = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+        const fullLocation = `${venue}, ${t.location}`;
         const cleanDate = dateISO.replace(/-/g, '');
         const parts = dateISO.split('-').map(Number);
         const nextDayObj = new Date(parts[0], parts[1] - 1, parts[2] + 1);
@@ -558,15 +748,15 @@
         const icsContent = [
           'BEGIN:VCALENDAR',
           'VERSION:2.0',
-          'PRODID:-//SaveTheDate//Wedding//EN',
+          `PRODID:-//SaveTheDate//Wedding//${currentLang.toUpperCase()}`,
           'BEGIN:VEVENT',
           `UID:savethedate-${cleanDate}@wedding.local`,
           `DTSTAMP:${cleanDate}T090000Z`,
           `DTSTART;VALUE=DATE:${cleanDate}`,
           `DTEND;VALUE=DATE:${nextDayStr}`,
-          `SUMMARY:Save the Date: ${partner1} & ${partner2}'s Wedding`,
+          `SUMMARY:${t.calEventTitle}`,
           `LOCATION:${fullLocation}`,
-          'DESCRIPTION:Save the date for our wedding celebration! Formal invitation to follow.',
+          `DESCRIPTION:${t.calEventDescription}`,
           'END:VEVENT',
           'END:VCALENDAR',
         ].join('\r\n');
@@ -578,8 +768,19 @@
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        showToast('Save the Date (.ics) downloaded!');
+        showToast(t.toastDownloaded);
       }
+
+      // Language Switcher Event Listeners
+      document.getElementById('langEnBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        setLanguage('en', true);
+      });
+
+      document.getElementById('langDeBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        setLanguage('de', true);
+      });
 
       // Calendar Dropdown Toggle
       const calendarBtn = document.getElementById('calendarBtn');
@@ -601,8 +802,8 @@
         requestAnimationFrame(() => el.classList.add('is-visible'));
       });
 
-      // Initialize
-      initGoogleCalendarLink();
+      // Initialize Language, Calendar Link, and Live Countdown
+      setLanguage(getInitialLanguage(), false);
       updateCountdown();
       setInterval(updateCountdown, 1000);
     })();
